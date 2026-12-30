@@ -19,6 +19,14 @@ main{margin-left:245px;padding:28px;max-width:1500px}.top{display:flex;justify-c
 @media print{body{background:#fff!important;color:#111!important}.sidebar,.top,.notice,.print-hide{display:none!important}main{margin:0!important;padding:0!important;max-width:none!important}.app{display:block!important}.panel,.card{box-shadow:none!important;break-inside:avoid;border-color:#bbb!important}.cards{grid-template-columns:repeat(3,1fr)!important}.flow-chart{min-height:180px}.flow-bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}#content{display:block!important}}
 
 </style>
+
+<meta name="theme-color" content="#c2185b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Gestão de Feiras">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
 <body>
 <section class="login-wrap" id="loginScreen">
@@ -274,5 +282,11 @@ function importBackup(event){
 }
 function exportCSV(){let rows=[['Tipo','Data','Descrição','Quantidade','Valor'],...db.vendas.map(x=>['Venda',x.data,x.feira||'Faturamento da feira',x.pagamento||'',x.total]),...db.despesas.map(x=>['Despesa',x.data,x.descricao,'',x.valor]),...db.diarias.map(x=>['Diária '+x.status,x.data,x.feirante+' - '+(x.feira||'Sem feira'),'',x.valor])];download('relatorio-gestao-de-feiras.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n'),'text/csv;charset=utf-8')}
 init();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Não foi possível ativar o modo de aplicativo:', err)); });
+}
 </script>
 </body></html>
